@@ -95,7 +95,7 @@ flowchart LR
 Tudo é implementado **à mão em NumPy**: a biblioteca de imagens (Pillow) só lê e salva arquivos.
 
 | Prefixo | Família | Técnicas implementadas manualmente |
-|---|---|---|---|
+|---|---|---|
 | `esp_` | Espaciais | HSV, cores únicas, blocos 4×4, simetria, correlação entre vizinhos |
 | `freq_` | Frequência | DFT 2D (matriz de Fourier + janela de Hann), energia por banda radial, inclinação 1/f, picos, DCT-II por matriz de cossenos |
 | `est_` | Estatísticas | média, desvio, assimetria, curtose, entropia, percentis (R, G, B, cinza), correlação entre canais, resíduo de ruído (gaussiana) |
