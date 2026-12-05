@@ -91,23 +91,23 @@ flowchart LR
 - Se o menor lado for menor que 224, a imagem é ampliada (bicúbica) até 224 e depois recortada, e o caso é marcado na coluna `ampliada`.
 - Confere que todas as 10 266 imagens ficaram 224×224 RGB e as salva em PNG (sem perdas) em `dataset_processado_jpg/`, com o mapeamento para o arquivo original em `metadata_processado.csv`.
 
-### 3. Extração de características (134 por imagem)
+### 3. Extração de características
 Tudo é implementado **à mão em NumPy**: a biblioteca de imagens (Pillow) só lê e salva arquivos.
 
 | Prefixo | Família | Nº | Técnicas implementadas manualmente |
 |---|---|---|---|
-| `esp_` | Espaciais | 17 | HSV, cores únicas, blocos 4×4, simetria, correlação entre vizinhos |
-| `freq_` | Frequência | 21 | DFT 2D (matriz de Fourier + janela de Hann), energia por banda radial, inclinação 1/f, picos, DCT-II por matriz de cossenos |
-| `est_` | Estatísticas | 35 | média, desvio, assimetria, curtose, entropia, percentis (R, G, B, cinza), correlação entre canais, resíduo de ruído (gaussiana) |
-| `tex_` | Textura | 40 | LBP uniforme (P=8/R=1 e P=16/R=2, interpolação bilinear) e GLCM (32 níveis, 4 ângulos, distâncias 1 e 3) |
-| `bord_` | Bordas | 21 | Sobel, Canny (supressão de não-máximos e histerese), histograma de orientações, Laplaciano |
+| `esp_` | Espaciais | HSV, cores únicas, blocos 4×4, simetria, correlação entre vizinhos |
+| `freq_` | Frequência | DFT 2D (matriz de Fourier + janela de Hann), energia por banda radial, inclinação 1/f, picos, DCT-II por matriz de cossenos |
+| `est_` | Estatísticas | média, desvio, assimetria, curtose, entropia, percentis (R, G, B, cinza), correlação entre canais, resíduo de ruído (gaussiana) |
+| `tex_` | Textura | LBP uniforme (P=8/R=1 e P=16/R=2, interpolação bilinear) e GLCM (32 níveis, 4 ângulos, distâncias 1 e 3) |
+| `bord_` | Bordas | Sobel, Canny (supressão de não-máximos e histerese), histograma de orientações, Laplaciano |
 
 A extração roda em paralelo (`joblib`) e guarda o resultado em cache (`features_X.csv`).
 
 ### 4. Construção do DataFrame
 - Uma linha por imagem (índice `idx`, o mesmo de `metadata_processado.csv`), uma coluna por característica e a coluna `classe` (`real` ou `fake`). Checa NaN/inf e características constantes e salva em `features.csv`.
 - Faz a análise univariada (AUC de cada característica isolada).
-- O modelo final usa apenas as **20 características** mais importantes nos modelos de árvore de uma rodada anterior com as 134 (flag `USAR_SELECAO`):
+- O modelo final usa apenas as **20 características** mais importantes nos modelos de árvore:
 
 `esp_sat_media`, `freq_banda1`, `est_g_media`, `tex_lbp16_4`, `esp_simetria_h`, `bord_canny_dens_s1`, `est_corr_rg`, `tex_lbp8_8`, `tex_lbp16_5`, `tex_lbp8_9`, `freq_resid_std`, `est_g_p5`, `est_cinza_media`, `esp_centro_borda`, `est_res_autocorr`, `tex_lbp16_10`, `tex_lbp16_13`, `est_corr_gb`, `tex_lbp16_12`, `tex_lbp8_6`
 
