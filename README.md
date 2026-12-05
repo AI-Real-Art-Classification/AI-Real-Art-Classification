@@ -94,7 +94,7 @@ flowchart LR
 ### 3. Extração de características
 Tudo é implementado **à mão em NumPy**: a biblioteca de imagens (Pillow) só lê e salva arquivos.
 
-| Prefixo | Família | Nº | Técnicas implementadas manualmente |
+| Prefixo | Família | Nº |
 |---|---|---|---|
 | `esp_` | Espaciais | HSV, cores únicas, blocos 4×4, simetria, correlação entre vizinhos |
 | `freq_` | Frequência | DFT 2D (matriz de Fourier + janela de Hann), energia por banda radial, inclinação 1/f, picos, DCT-II por matriz de cossenos |
