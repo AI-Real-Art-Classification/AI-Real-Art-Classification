@@ -190,7 +190,7 @@ Python, NumPy, pandas, Matplotlib, Pillow, scikit-learn, XGBoost, CatBoost, jobl
       <a href="https://github.com/HumDavid">
         <img src="https://github.com/HumDavid.png" width="100px;" alt="HumDavid"/>
         <br />
-        <sub><b>HumDavid</b></sub>
+        <sub><b>David Peacock</b></sub>
       </a>
     </td>
     <td align="center">
