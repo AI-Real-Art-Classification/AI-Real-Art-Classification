@@ -201,10 +201,10 @@ Python, NumPy, pandas, Matplotlib, Pillow, scikit-learn, XGBoost, CatBoost, jobl
       </a>
     </td>
     <td align="center">
-      <a href="https://github.com/GuilhermeGaspar">
+      <a href="https://github.com/GuilhermeGasparr">
         <img src="https://github.com/GuilhermeGasparr.png" width="100px;" alt="Guilherme"/>
         <br />
-        <sub><b>Guilherme Gasparr</b></sub>
+        <sub><b>Guilherme Gaspar</b></sub>
       </a>
     </td>
     <td align="center">
